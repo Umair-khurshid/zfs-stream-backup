@@ -73,19 +73,15 @@ if [ "${REMOTE_SNAP_COUNT}" -eq 0 ]; then
         | ${SEND_TO} zfs receive -v -s -d -u -F "${REMOTE_POOL_NAME}"
 else
     #
-    # Remote side already has snapshots. Find the oldest local snapshot by creation time.
-    # The script determines the earliest local snapshot to use as the incremental base.
+    # Remote side already has snapshots. Find the oldest snapshot on the remote side
+    # to use as the incremental base, ensuring it exists on the receiving side.
     #
-    LAST_COMMON_SNAP="$(
-        for snap in $(zfs list -H -r -d 1 -t snapshot -o name "${LOCAL_POOL_NAME}"); do
-            zfs get -H -p -o name,value creation "${snap}"
-        done \
-        | sort -r -n -k 2 \
-        | tail -n 1 \
-        | cut -f 1
+    OLDEST_REMOTE_SNAP="$(
+        ${SEND_TO} zfs list -H -r -d 1 -t snapshot -o name "${REMOTE_POOL_NAME}" \
+        | head -n 1
     )"
 
-    zfs send -I "${LAST_COMMON_SNAP}" -R "${SNAPSHOT_NAME}" \
+    zfs send -I "${OLDEST_REMOTE_SNAP}" -R "${SNAPSHOT_NAME}" \
         | ${SEND_TO} zfs receive -v -s -d -u -F "${REMOTE_POOL_NAME}"
 fi
 
