@@ -1,17 +1,6 @@
 # ZFS Stream Backup
 
-This repository contains a small and portable shell script that automates ZFS snapshot creation and backup operations. The script creates a recursive snapshot of a dataset, then sends it either locally or to a remote host. It chooses between a full send and an incremental send based on the presence of snapshots on the receiving side.
-
-The design avoids bookmarks and relies only on standard ZFS send and ZFS receive features. It is suitable for scheduled backup jobs or simple replication setups between machines.
-
-## Features
-
-* Recursive snapshot creation with timestamped names  
-* Local or remote ZFS receive targets  
-* Automatic choice between full and incremental sends  
-* No dependency on bookmarks  
-* Optional configuration through `/usr/local/etc/zfsbackup.conf`  
-* Safe quoting and predictable behavior  
+A portable shell script for automated ZFS snapshot replication. The script creates recursive snapshots with timestamped names and transfers them either locally or to a remote system using standard zfs send and zfs receive operations. It automatically selects between full and incremental replication streams based on shared snapshots between the sender and receiver.
 
 ## Requirements
 
@@ -38,8 +27,5 @@ REMOTE_HOST="backupserver"
 REMOTE_USER="storage"
 REMOTE_POOL_NAME="tankbackup"
 ```
-## Notes
-
-* Incremental sends are based on the earliest local snapshot since bookmarks are not used.  
-* The script includes commented logic for snapshot retention. Users can enable it once they define their retention policy.  
+ 
 
