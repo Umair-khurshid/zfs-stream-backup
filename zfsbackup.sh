@@ -17,6 +17,7 @@ readonly __DIR__="$(cd "$(dirname -- "$0")" && pwd -P)"
 
 # Fall back to the pool backing the root dataset if the user has not set LOCAL_POOL_NAME.
 : "${LOCAL_POOL_NAME:="$(zpool_name /)"}"
+[ -n "${LOCAL_POOL_NAME}" ] || err "Could not determine ZFS pool name"
 
 # Use timestamped snapshot names. The caller can override if they prefer fixed names.
 readonly SNAPSHOT_NAME="${LOCAL_POOL_NAME}@$(date '+%d-%m-%Y_%H:%M')"
