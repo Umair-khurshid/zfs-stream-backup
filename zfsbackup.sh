@@ -1,4 +1,5 @@
 #!/bin/sh -e
+set -o pipefail
 
 # Discover the directory containing this script. This allows sourcing of helper files
 # even when the script is launched from other working directories.
