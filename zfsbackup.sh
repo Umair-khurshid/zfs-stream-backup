@@ -63,7 +63,7 @@ fi
 # This approach avoids bookmarks while retaining incremental efficiency.
 ###############################################################################
 
-REMOTE_SNAP_COUNT="$(${SEND_TO} zfs list -H -d 1 -t snapshot "${REMOTE_POOL_NAME}" | wc -l)"
+REMOTE_SNAP_COUNT="$(${SEND_TO} zfs list -H -d 1 -t snapshot -o name "${REMOTE_POOL_NAME}" 2>/dev/null | wc -l)"
 
 if [ "${REMOTE_SNAP_COUNT}" -eq 0 ]; then
     #
